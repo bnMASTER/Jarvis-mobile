@@ -20,6 +20,7 @@ import { createStore } from '../store';
 import { toTurkishError } from '../errors';
 import { CATALOG, CatalogEntry, getEntry, HfSource, ModelKind } from './catalog';
 import { listInstalledModels, markModelInstalled, removeInstalledModel, type InstalledModel } from '../db/repos';
+import { settingsStore, updateSettings } from '../settings';
 
 export type DownloadStatus =
   | 'idle'
@@ -255,6 +256,12 @@ async function finalize(entry: CatalogEntry, partPath: string, resolved: Resolve
     });
     await refreshInstalled();
     setDl(entry.id, { status: 'done', bytes: size, total: size });
+    // İlgili türde seçili model yoksa yeni indirileni otomatik seç.
+    const cfg = settingsStore.get();
+    if (entry.kind === 'llm' && !cfg.activeLlmId) await updateSettings({ activeLlmId: entry.id });
+    if (entry.kind === 'stt' && !cfg.sttModelId) await updateSettings({ sttModelId: entry.id });
+    if (entry.kind === 'tts' && (cfg.ttsVoiceId === entry.id || !installedPath(cfg.ttsVoiceId)))
+      await updateSettings({ ttsVoiceId: entry.id });
   } catch (e) {
     try {
       if (await exists(partPath)) await unlink(partPath);
@@ -299,6 +306,9 @@ export async function deleteModel(id: string) {
   await removeInstalledModel(id);
   await refreshInstalled();
   setDl(id, { status: 'idle', bytes: 0, error: undefined });
+  const st = settingsStore.get();
+  if (st.activeLlmId === id) await updateSettings({ activeLlmId: installedOfKind('llm')[0]?.id ?? null });
+  if (st.sttModelId === id) await updateSettings({ sttModelId: installedOfKind('stt')[0]?.id ?? null });
 }
 
 export function installedOfKind(kind: ModelKind): CatalogEntry[] {

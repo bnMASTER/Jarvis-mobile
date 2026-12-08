@@ -73,5 +73,10 @@ class JarvisDeviceModule : Module() {
       val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
       pm.isPowerSaveMode
     }
+
+    // Android'de yedekleme manifest'te (allowBackup=false) kapatılır; burada işlem gerekmez.
+    Function("excludeFromBackup") { _: String ->
+      true
+    }
   }
 }

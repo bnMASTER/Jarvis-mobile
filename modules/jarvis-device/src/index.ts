@@ -22,6 +22,7 @@ type JarvisDeviceNative = {
   getCpuInfo(): NativeCpuInfo;
   getThermalStatus(): number;
   isPowerSaveMode(): boolean;
+  excludeFromBackup(path: string): boolean;
 };
 
 // Expo Go veya web gibi native modülün bulunmadığı ortamlarda null döner.
@@ -57,6 +58,15 @@ export function getThermalStatus(): number {
 export function isPowerSaveMode(): boolean {
   try {
     return native ? native.isPowerSaveMode() : false;
+  } catch {
+    return false;
+  }
+}
+
+/** iOS: dosya/dizini iCloud yedeğinden hariç tutar. Android'de manifest ayarı yeterlidir. */
+export function excludeFromBackup(path: string): boolean {
+  try {
+    return native ? native.excludeFromBackup(path) : false;
   } catch {
     return false;
   }

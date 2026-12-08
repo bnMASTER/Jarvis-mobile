@@ -10,6 +10,22 @@ import { startMonitor } from './perf/monitor';
 import { loadSettings } from './settings';
 import { initNotifications } from './tools/notifications';
 import { toTurkishError } from './errors';
+import { DocumentDirectoryPath, mkdir } from '@dr.pogodin/react-native-fs';
+import { Platform } from 'react-native';
+import { excludeFromBackup } from '../../modules/jarvis-device/src';
+
+/** iOS: veritabanı ve modeller iCloud yedeğine gitmesin (gizlilik + gereksiz yükleme). */
+async function protectFromCloudBackup() {
+  if (Platform.OS !== 'ios') return;
+  for (const dir of [`${DocumentDirectoryPath}/SQLite`, `${DocumentDirectoryPath}/models`]) {
+    try {
+      await mkdir(dir);
+      excludeFromBackup(dir);
+    } catch {
+      // yok sayılır
+    }
+  }
+}
 
 let started = false;
 
@@ -18,6 +34,7 @@ export async function bootstrap(): Promise<void> {
   started = true;
   try {
     await getDb();
+    await protectFromCloudBackup();
     const settings = await loadSettings();
 
     // Önceki açılışta model yüklenirken uygulama kapandıysa (bellek yetersizliği) bunu kaydet.

@@ -51,5 +51,19 @@ public class JarvisDeviceModule: Module {
     Function("isPowerSaveMode") { () -> Bool in
       return ProcessInfo.processInfo.isLowPowerModeEnabled
     }
+
+    // Kişisel veriler ve modeller iCloud yedeğine gönderilmesin.
+    Function("excludeFromBackup") { (path: String) -> Bool in
+      var url = URL(fileURLWithPath: path)
+      guard FileManager.default.fileExists(atPath: path) else { return false }
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      do {
+        try url.setResourceValues(values)
+        return true
+      } catch {
+        return false
+      }
+    }
   }
 }
