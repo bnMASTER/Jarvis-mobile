@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "@dr.pogodin/react-native-fs": "2.41.0",
+    "@dr.pogodin/react-native-fs": "2.40.4",
     "@expo/vector-icons": "^15.0.2",
     "@kesha-antonov/react-native-background-downloader": "4.8.0",
     "expo": "~57.0.34",
