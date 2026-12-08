@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "JARVIS",
-    "slug": "jarvis-mobile",
+    "slug": "masterai",
+    "owner": "bnmaster09s-team",
     "version": "1.0.0",
     "scheme": "jarvis",
     "orientation": "default",
@@ -23,7 +24,13 @@
         "NSCalendarsWriteOnlyAccessUsageDescription": "JARVIS istediğinizde takviminize etkinlik ekler.",
         "NSRemindersUsageDescription": "JARVIS takvim işlemleri için hatırlatıcı erişimi isteyebilir.",
         "NSRemindersFullAccessUsageDescription": "JARVIS takvim işlemleri için hatırlatıcı erişimi isteyebilir.",
-        "LSApplicationQueriesSchemes": ["calshow", "maps", "tel", "sms", "mailto"]
+        "LSApplicationQueriesSchemes": [
+          "calshow",
+          "maps",
+          "tel",
+          "sms",
+          "mailto"
+        ]
       }
     },
     "android": {
@@ -95,7 +102,10 @@
           "android": {
             "minSdkVersion": 26,
             "packagingOptions": {
-              "pickFirst": ["**/libc++_shared.so", "**/libfbjni.so"]
+              "pickFirst": [
+                "**/libc++_shared.so",
+                "**/libfbjni.so"
+              ]
             }
           },
           "ios": {
@@ -107,7 +117,10 @@
         "llama.rn",
         {
           "enableEntitlements": true,
-          "entitlementsProfile": ["production", "preview"],
+          "entitlementsProfile": [
+            "production",
+            "preview"
+          ],
           "forceCxx20": true,
           "enableOpenCLAndHexagon": true
         }
@@ -119,7 +132,9 @@
       "typedRoutes": false
     },
     "extra": {
-      "eas": {}
+      "eas": {
+        "projectId": "d6e5801f-d38b-431f-bad2-c6cafafb2b3f"
+      }
     }
   }
 }
