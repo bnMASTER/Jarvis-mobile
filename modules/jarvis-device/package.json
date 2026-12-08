@@ -1,0 +1,10 @@
+{
+  "name": "jarvis-device",
+  "version": "1.0.0",
+  "description": "JARVIS Mobile: bellek, işlemci ve sıcaklık bilgisi için yerel modül",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "author": "JARVIS Mobile",
+  "homepage": "https://github.com/bnmaster/jarvis-mobile",
+  "private": true
+}
