@@ -1,0 +1,125 @@
+{
+  "expo": {
+    "name": "JARVIS",
+    "slug": "jarvis-mobile",
+    "version": "1.0.0",
+    "scheme": "jarvis",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#02040B",
+    "description": "Telefonun kendi donanımında çevrimdışı çalışan kişisel yapay zekâ asistanı.",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bnmaster.jarvismobile",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "JARVIS sesli komutlarınızı cihaz üzerinde, çevrimdışı olarak metne çevirmek için mikrofonu kullanır.",
+        "NSCalendarsUsageDescription": "JARVIS istediğinizde takviminize etkinlik ekleyebilmek ve etkinliklerinizi listeleyebilmek için takvim erişimi ister.",
+        "NSCalendarsFullAccessUsageDescription": "JARVIS istediğinizde takviminize etkinlik ekleyebilmek ve etkinliklerinizi listeleyebilmek için takvim erişimi ister.",
+        "NSCalendarsWriteOnlyAccessUsageDescription": "JARVIS istediğinizde takviminize etkinlik ekler.",
+        "NSRemindersUsageDescription": "JARVIS takvim işlemleri için hatırlatıcı erişimi isteyebilir.",
+        "NSRemindersFullAccessUsageDescription": "JARVIS takvim işlemleri için hatırlatıcı erişimi isteyebilir.",
+        "LSApplicationQueriesSchemes": ["calshow", "maps", "tel", "sms", "mailto"]
+      }
+    },
+    "android": {
+      "package": "com.bnmaster.jarvismobile",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#02040B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR",
+        "com.android.alarm.permission.SET_ALARM",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#02040B"
+        }
+      ],
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "JARVIS sesli komutlarınızı cihaz üzerinde, çevrimdışı olarak metne çevirmek için mikrofonu kullanır."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "JARVIS istediğinizde takviminize etkinlik ekleyebilmek için takvim erişimi ister."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#00D4FF"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26,
+            "packagingOptions": {
+              "pickFirst": ["**/libc++_shared.so", "**/libfbjni.so"]
+            }
+          },
+          "ios": {
+            "deploymentTarget": "16.4"
+          }
+        }
+      ],
+      [
+        "llama.rn",
+        {
+          "enableEntitlements": true,
+          "entitlementsProfile": ["production", "preview"],
+          "forceCxx20": true,
+          "enableOpenCLAndHexagon": true
+        }
+      ],
+      "@kesha-antonov/react-native-background-downloader",
+      "./plugins/withJarvisNative"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "eas": {}
+    }
+  }
+}
